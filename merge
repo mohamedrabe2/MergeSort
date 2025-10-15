@@ -1,0 +1,23 @@
+function mergeSort(arr){
+    if(arr.length===0) return [];
+    if(arr.length===1) return arr;
+    let mid=Math.floor(arr.length/2);
+    let firstHalf=mergeSort(arr.slice(0,mid));
+    let secondHalf=mergeSort(arr.slice(mid));
+    let result=[];
+    let i=0;
+    let j=0;
+    while(i<firstHalf.length&&j<secondHalf.length){
+        if(firstHalf[i]<secondHalf[j]){
+            result.push(firstHalf[i]);
+            i++;
+        }else{
+            result.push(secondHalf[j]);
+            j++;
+        }
+    }
+    result.push(...firstHalf.slice(i));
+    result.push(...secondHalf.slice(j));
+    return result;
+}
+console.log(mergeSort([2,3,1,9,7]));
